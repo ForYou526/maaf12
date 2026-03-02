@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💌</title>
+
+<style>
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+text-align:center;
+background:linear-gradient(-45deg,#ffc1d6,#ff9acb,#ffb6c1,#ffd6ec);
+background-size:400% 400%;
+animation:bgmove 15s ease infinite;
+overflow:hidden;
+transition:2s;
+}
+
+body.dark{
+background:radial-gradient(circle at center,#0f0f1a,#000);
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* LOVE RAIN */
+.love{
+position:fixed;
+top:-20px;
+font-size:20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(100vh);opacity:0;}
+}
+
+.container{padding-top:80px;position:relative;z-index:2;}
+
+/* ENVELOPE */
+.envelope{
+width:220px;
+height:140px;
+background:#ff6fa5;
+margin:auto;
+position:relative;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.flap{
+width:220px;
+height:110px;
+background:#ff8fc4;
+position:absolute;
+top:0;
+left:0;
+transform-origin:top;
+transition:transform 1s ease;
+border-radius:10px 10px 0 0;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+/* FOLIO PAPER */
+.paper{
+width:340px;
+min-height:260px;
+margin:20px auto;
+padding:25px;
+border-radius:10px;
+display:none;
+color:#5e2a84;
+transform:scale(0.6);
+opacity:0;
+transition:1s;
+
+/* garis folio */
+background:
+repeating-linear-gradient(
+to bottom,
+white 0px,
+white 28px,
+#b79ad8 29px,
+white 30px
+);
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+.paper.show{
+transform:scale(1);
+opacity:1;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.yes{background:#ff4b8b;color:white;}
+#noBtn{background:white;color:#ff4b8b;position:absolute;}
+
+/* BIG FLOWERS */
+.flowerSide{
+position:fixed;
+bottom:0;
+font-size:120px;
+animation:floatFlower 4s ease-in-out infinite;
+filter:drop-shadow(0 0 20px hotpink);
+}
+
+.leftFlower{left:5%;}
+.rightFlower{right:5%;}
+
+@keyframes floatFlower{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+/* PHOTO */
+.photo{
+width:200px;
+border-radius:20px;
+margin-top:20px;
+animation:pulse 2s infinite;
+box-shadow:0 0 20px hotpink;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+/* TEASE */
+.tease{
+font-size:35px;
+animation:wiggle 1s infinite;
+}
+
+@keyframes wiggle{
+0%,100%{transform:rotate(0);}
+25%{transform:rotate(10deg);}
+75%{transform:rotate(-10deg);}
+}
+
+footer{
+position:fixed;
+bottom:10px;
+width:100%;
+font-size:14px;
+color:#ff4b8b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Hai Sayangku 🥺💖</h2>
+
+<div class="envelope" id="envelope" onclick="openEnvelope()">
+<div class="flap"></div>
+</div>
+
+<div class="paper" id="paper">
+<p id="text"></p>
+
+<div id="buttons" style="display:none;">
+<h3>Maafin aku yaa? 🥺</h3>
+<button class="yes" onclick="forgive()">Iyaaa 🤍</button>
+<button id="noBtn" onmouseover="moveNo()">Gamau 😝</button>
+</div>
+</div>
+
+</div>
+
+<footer>
+Powered by Raihan Nadir Widodo 💕
+</footer>
+
+<script>
+
+/* LOVE RAIN AWAL */
+function loveRainStart(){
+for(let i=0;i<30;i++){
+let love=document.createElement("div");
+love.classList.add("love");
+love.innerHTML="💖";
+love.style.left=Math.random()*100+"vw";
+love.style.animationDuration=(Math.random()*2+3)+"s";
+document.body.appendChild(love);
+setTimeout(()=>{love.remove();},5000);
+}
+}
+loveRainStart();
+
+/* OPEN ENVELOPE */
+function openEnvelope(){
+let env=document.getElementById("envelope");
+env.classList.add("open");
+setTimeout(()=>{
+env.style.display="none";
+let paper=document.getElementById("paper");
+paper.style.display="block";
+setTimeout(()=>{paper.classList.add("show");},100);
+typeEffect();
+},1000);
+}
+
+/* TYPE EFFECT */
+let message="Sayang... aku minta maaf yaa 🥺 Kalau aku bikin kamu sedih atau kesel itu bukan niat aku. Aku cuma lagi belajar jadi yang terbaik buat kamu. Kamu itu penting banget buat aku 🤍";
+
+let i=0;
+
+function typeEffect(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typeEffect,35);
+}else{
+document.getElementById("buttons").style.display="block";
+}
+}
+
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.top=Math.random()*70+"%";
+btn.style.left=Math.random()*70+"%";
+}
+
+/* AFTER FORGIVEN */
+function forgive(){
+document.body.classList.add("dark");
+document.getElementById("paper").innerHTML=
+"<h2>Nihh aku ada hadiah buat kamu 💐</h2>"+
+"<div class='tease'>😝😝😝</div>"+
+"<img src='FOTO-KAMU.jpg' class='photo'>";
+
+/* BUNGA KANAN KIRI */
+let left=document.createElement("div");
+left.className="flowerSide leftFlower";
+left.innerHTML="🌹";
+document.body.appendChild(left);
+
+let right=document.createElement("div");
+right.className="flowerSide rightFlower";
+right.innerHTML="🌷";
+document.body.appendChild(right);
+}
+
+</script>
+
+</body>
+</html>
